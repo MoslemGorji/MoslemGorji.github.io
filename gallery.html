@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery – Moslem Gorji</title>
+  <link rel="icon" href="assets/favicon.png" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary-color: #A84B62;
+      --dark-bg: #1e242b;
+      --light-bg: #f8f9fa;
+      --text-dark: #2c3e50;
+      --text-body: #444444;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-body);
+    }
+
+    body {
+      line-height: 1.7;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(24, 28, 34, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 8px 4px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .page-banner {
+      padding: 140px 20px 80px;
+      background: linear-gradient(rgba(18, 22, 28, 0.78), rgba(18, 22, 28, 0.85)),
+                  url('assets/header-background.jpg') center/cover no-repeat;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .page-banner h1 {
+      font-family: 'Roboto Slab', serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .gallery-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 30px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(168, 75, 98, 0.15);
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #eaeaea;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      padding: 16px 14px;
+      background: var(--white);
+      font-weight: 600;
+      line-height: 1.55;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 15, 20, 0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #f1f5f9;
+      margin-top: 16px;
+      font-size: 1.05rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 30px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: all 0.35s ease;
+    }
+
+    .social-icon:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 10px 20px rgba(168, 75, 98, 0.4);
+    }
+
+    footer {
+      background-color: var(--dark-bg);
+      padding: 45px 20px;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    footer p {
+      margin-top: 18px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        justify-content: flex-end;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: #181c22;
+        padding: 15px 0;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .page-banner h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <button class="menu-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#home">HOME</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#projects">Academic Projects</a></li>
+        <li><a href="index.html#honors">Honors</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#activities">Activities</a></li>
+        <li><a href="index.html#teaching">Teaching Experience</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <h1>Gallery</h1>
+  </section>
+
+  <main class="gallery-section">
+    <div class="gallery-grid">
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-usc.jpg" alt="USC - University of Southern California" />
+        </div>
+        <figcaption class="gallery-caption">USC<br />University of Southern California</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-uci.jpg" alt="UCI - University of California, Irvine" />
+        </div>
+        <figcaption class="gallery-caption">UCI<br />University of California, Irvine</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-cornell-1.jpg" alt="Cornell University" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">Cornell University</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-cornell-2.jpg" alt="Cornell University" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">Cornell University</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-psu-old-main.jpg" alt="Old Main - The Pennsylvania State University" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">Old Main<br />The Pennsylvania State University</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-psu-lion.jpg" alt="The Nittany Lion Shrine - The Pennsylvania State University" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">The Nittany Lion Shrine<br />The Pennsylvania State University</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-rit.jpg" alt="RIT - Rochester Institute of Technology" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">RIT<br />Rochester Institute of Technology</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-wvu.jpeg" alt="WV - West Virginia University" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">WV<br />West Virginia University</figcaption>
+      </figure>
+
+      <figure class="gallery-card" onclick="openLightbox(this)">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-aut-menhaj.jpg" alt="Professor Mohammad Bagher Menhaj - Amirkabir University of Technology" loading="lazy" />
+        </div>
+        <figcaption class="gallery-caption">Professor Mohammad Bagher Menhaj<br />Amirkabir University of Technology</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <footer>
+    <div class="social-icons">
+      <a class="social-icon" href="mailto:m26gorji@gmail.com" aria-label="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a class="social-icon" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+      <a class="social-icon" href="https://github.com/MoslemGorji" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <p>&copy; Moslem Gorji</p>
+  </footer>
+
+  <script>
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const caption = card.querySelector('.gallery-caption');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').innerHTML = caption.innerHTML;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+  </script>
+
+</body>
+</html>
